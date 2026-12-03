@@ -1,0 +1,4 @@
+Tipe = input("word:")
+for letter in Tipe:
+    kod = bin(ord(letter))[2:]
+    print(letter, ":", kod)

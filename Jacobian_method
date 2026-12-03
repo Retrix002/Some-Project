@@ -1,0 +1,34 @@
+import numpy as np
+print("Jacob method")
+print("T1 and T2 = 30")
+print("X_tar and Y_tar around 1")
+L1 = 1
+L2 = 0.5
+T1 = float(input("T1="))
+T2 = float(input("T2="))
+X_tar = float(input("X_tar="))
+Y_tar = float(input("Y_tar="))
+T1 = np.radians(T1)
+T2 = np.radians(T2)
+try:
+    while True:
+        X_cur = L1 * np.cos(T1) + L2 * np.cos(T1 + T2)
+        Y_cur = L1 * np.sin(T1) + L2 * np.sin(T1 + T2)
+        X_err = X_tar - X_cur
+        Y_err = Y_tar - Y_cur
+        if abs(X_err) <= 0.0001 and abs(Y_err) <= 0.0001:
+                    print("fuck on")
+                    break
+        j11 = -L1 * np.sin(T1) - L2 * np.sin(T1 + T2)
+        j12 = -L2 * np.sin(T1 + T2)
+        j21 = L1 * np.cos(T1) + L2 * np.cos(T1 + T2)
+        j22 = L2 * np.cos(T1 + T2)
+        J_arr = np.array([[j11, j12], [j21, j22]])
+        J_matrix = np.matrix(J_arr)
+        err = np.array([X_err, Y_err])
+        delta_T = J_matrix.I @ err
+        T1 = T1 + delta_T[0, 0]
+        T2 = T2 + delta_T[0, 1]
+        print(f"T1={round(np.degrees(T1), 1)}, T2={round(np.degrees(T2), 1)}")
+except ValueError:
+    print("Idi nahui")

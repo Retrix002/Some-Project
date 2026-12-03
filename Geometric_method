@@ -1,0 +1,22 @@
+import math
+print("Geometric method")
+L1 = 1
+L2 = 1
+try:
+    while True:
+        x1 = float(input("x="))
+        y1 = float(input("y="))
+        if x1 <= 1 and y1 <= 1:
+            d = math.sqrt(x1**2 + y1**2)
+            F = math.degrees(math.atan2(y1, x1))
+            Ca = (L1**2 + L2**2 - d**2) / (2 * L1 * L2)
+            Ca = math.degrees(math.acos(Ca))
+            Cb = (L1**2 + d**2 - L2**2) / (2 * L1 * d)
+            Cb = math.degrees(math.acos(Cb))
+            G1 = F - Cb
+            G2 = 180 - Ca
+            print(f"θ1={round(G1, 5)}, θ2={round(G2, 5)}")
+        else:
+            print("fuck on")
+except ValueError:
+    print("Invalid input")
